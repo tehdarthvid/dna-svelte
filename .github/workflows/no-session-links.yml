@@ -1,8 +1,8 @@
+# Generated from the shared standards repo. Do not edit; run `copier update`.
+# Warn-only guard for rule core.no-claude-links (ADR-0008): fails on a hit, but is not a required check.
+# It reads only the pull request's title, description and commit messages, never repository files.
 name: No session links
 
-# Warn-only guard (not a required check): flags Claude session or project links and ids
-# in a PR's title, body or commit messages. It never reads repo files, so this file's own
-# pattern can't trip it. See CLAUDE.md, "Commit attribution".
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
@@ -13,24 +13,8 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Scan PR title, body and commit messages
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
-          PR_BODY: ${{ github.event.pull_request.body }}
-          PR_URL: ${{ github.event.pull_request.url }}
-        run: |
-          pattern='claude\.ai/code/(session_|project/)|Claude-Session:|chan_[A-Za-z0-9]|cmsg_[A-Za-z0-9]'
-          found=0
-          if printf '%s\n%s\n' "$PR_TITLE" "$PR_BODY" | grep -Eq "$pattern"; then
-            echo "::warning::PR title or body holds a Claude session or project link or id"
-            found=1
-          fi
-          if gh api --paginate "$PR_URL/commits" --jq '.[].commit.message' | grep -Eq "$pattern"; then
-            echo "::warning::A commit message holds a Claude session or project link or id"
-            found=1
-          fi
-          exit "$found"
+      # Pinned to the template version by `copier update`, like standards.yml. Do not bump by hand.
+      - uses: tehdarthvid/suna-standards/.github/actions/no-session-links@v0.6.0
