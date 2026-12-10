@@ -1,0 +1,20 @@
+# Generated from the shared standards repo. Do not edit; run `copier update`.
+# Warn-only guard for rule core.no-claude-links (ADR-0008): fails on a hit, but is not a required check.
+# It reads only the pull request's title, description and commit messages, never repository files.
+name: No session links
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Pinned to the template version by `copier update`, like standards.yml. Do not bump by hand.
+      - uses: tehdarthvid/suna-standards/.github/actions/no-session-links@v0.6.0

@@ -1,0 +1,21 @@
+# Generated from the shared standards repo. Do not edit; run `copier update`.
+name: standards
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 1 * * 1"  # Mondays 01:17 UTC (09:17 Manila): catches expiring waivers
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Pinned to the template version by `copier update`, so rules and checker match. Do not bump by hand.
+      # A release tag (vX.Y.Z) pins to itself; anything else (untagged commit, vX.Y.Z-N-gSHA) uses main.
+      - uses: tehdarthvid/suna-standards/.github/actions/standards-check@v0.6.0

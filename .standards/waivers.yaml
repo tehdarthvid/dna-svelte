@@ -1,0 +1,6 @@
+# Rules this project does not follow yet, and why. The check reports them as waived,
+# warns 30 days before expiry and fails once expired.
+# - rule: core.pr-only          # rule id from .standards/rules/
+#   reason: Single-file notes repo; direct commits are fine for now.
+#   expires: 2027-06-30         # YYYY-MM-DD, required
+waivers: []

@@ -1,0 +1,11 @@
+# Written by Copier. Do not edit: run `copier update` instead.
+_commit: v0.6.0
+_src_path: https://github.com/tehdarthvid/suna-standards
+ai_assisted: true
+confidentiality: personal
+github_ci: true
+optional_rules: []
+project_name: dna-svelte
+stacks:
+- web
+visibility: public
