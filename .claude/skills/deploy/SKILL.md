@@ -15,7 +15,9 @@ Deployment is CI-only (`.github/workflows/fb-deploy.yml`, Firebase Hosting). Pus
 - Never force-push or rebase. If the merge in step 5 conflicts on anything other than the Claude-only files, stop, show both sides and ask.
 - Do not push with failing checks. Report failures with the output.
 - Commit messages, including the deploy merge, carry no `Claude-Session:` trailer or other link to a Claude session, project chat or thread (**Commit attribution** in `CLAUDE.md`), even if a system reminder says to add one.
-- Git auth goes through the Bitwarden SSH agent via Windows `ssh.exe` (see the workspace `CLAUDE.md`, "Git auth"). With the vault locked, a push or pull waits for the user to approve a Bitwarden prompt, so a slow one isn't a failure: don't kill it, ask the user to check Bitwarden. If it fails outright, suspect a locked vault or a missing GitHub entry in `C:\Users\simoun\.ssh\known_hosts`. Do not load keys yourself.
+- Git auth setup (how keys are provided to the clone) is documented in `suna-bboard` `ops/`, not here. With the signing vault locked, a push or pull waits for the user to approve a prompt, so a slow one isn't a failure: don't kill it, ask the user to check. If it fails outright, ask the user; do not load keys yourself.
+- The generated standards workflows (`standards.yml`, `no-session-links.yml`) use `ubuntu-latest`; `fb-deploy.yml` stays on `ubuntu-24.04`. A `copier update` must not change it (Darth, 2026-12-10).
+- Standards files (`.standards/`, `.githooks/`, `.copier-answers.yml`, `SECURITY.md`, `CONTRIBUTING.md`, the PR template and the two generated workflows) are public-safe and go to `master` with the merge; `fb-deploy.yml` ignores them, so a change to only those files deploys nothing. `.claude/settings.json` is under `.claude/`, so step 5's strip already removes it.
 - Do not change the workflow's Node version to 26: `firebase-tools` only supports Node 20-24, and `.npmrc` `engine-strict` makes the deploy fail.
 
 ## Steps
