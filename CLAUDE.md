@@ -56,14 +56,14 @@ The package and Svelte versions shown on the page are `__PKG_VERSION__` / `__SVE
 
 ## How changes land here
 
-Onboarded to `suna-standards` v0.6.0 (see `.standards/manifest.yaml`; run `/standards:align` for drift). Shared rules load through the import line at the top. Rule `core.pr-only` allows direct commits where a project's own rules make them its normal flow, and this one does (no waiver recorded):
+Onboarded to `suna-standards` v0.7.0 (see `.standards/manifest.yaml`; run `/standards:align` for drift). Shared rules load through the import line at the top. Rule `core.pr-only` allows direct commits where a project's own rules make them its normal flow, and this one does (no waiver recorded):
 
 - Work is committed and pushed straight to `claude-experiments`, the default branch; CI builds, tests and deploys a Firebase preview. PRs are the exception (Dependabot, tooling and standards updates, or when Darth asks).
 - A deploy is a merge commit pushed to `master` after Darth's go-ahead for that deploy (the `deploy` skill). Never push `master` otherwise.
 - Shared files (`.standards/rules/`, `.copier-answers.yml`, `.githooks/`, `standards.yml`, `no-session-links.yml`) are generated: change them with `copier update --trust` (pin comes from `.copier-answers.yml`) or upstream, never by hand. Dependabot ignores `standards.yml` for that reason.
 - Workflow `runs-on`: the generated standards workflows use `ubuntu-latest`. `fb-deploy.yml` stays on `ubuntu-24.04` on purpose (Darth, 2026-12-10); a `copier update` must never change it.
 - The new standards files are public-safe and may reach `master` in a deploy; `fb-deploy.yml` ignores them so they don't trigger a build alone. `.claude/settings.json` (agent-config deny rules) is Claude-only: it goes through the deploy's Claude-only strip like the rest of `.claude/`.
-- `standards.yml` triggers only on `main`, a branch dna doesn't have, so the check runs on PRs and the weekly schedule only. Darth is taking that upstream; leave it.
+- `standards.yml` runs on PRs, weekly, and on pushes to every branch except `master` (the `skip_branches` answer): a deploy strips `CLAUDE.md`, so the check would fail there. Nothing checks direct pushes to `master`.
 - Releases: none beyond deploys.
 
 ## Commit attribution

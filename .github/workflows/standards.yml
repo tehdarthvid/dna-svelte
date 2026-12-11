@@ -3,10 +3,14 @@ name: standards
 
 on:
   pull_request:
+  # Every branch, so direct pushes are checked whatever the default branch is called (ADR-0013).
+  # A push to a pull request's branch runs the check twice, once per event: cheap, and no skipped
+  # job ever stands in for a failed one under the same check name. Tag pushes do not run it.
+  # Branches to skip (deploy branches that strip files) come from the `skip_branches` answer.
   push:
-    branches: [main]
+    branches-ignore: ["master"]
   schedule:
-    - cron: "17 1 * * 1"  # Mondays 01:17 UTC (09:17 Manila): catches expiring waivers
+    - cron: "17 1 * * 1" # Mondays 01:17 UTC (09:17 Manila): catches expiring waivers
 
 permissions:
   contents: read
@@ -18,4 +22,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Pinned to the template version by `copier update`, so rules and checker match. Do not bump by hand.
       # A release tag (vX.Y.Z) pins to itself; anything else (untagged commit, vX.Y.Z-N-gSHA) uses main.
-      - uses: tehdarthvid/suna-standards/.github/actions/standards-check@v0.6.0
+      - uses: tehdarthvid/suna-standards/.github/actions/standards-check@v0.7.0
