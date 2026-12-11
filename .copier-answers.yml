@@ -1,11 +1,12 @@
 # Written by Copier. Do not edit: run `copier update` instead.
-_commit: v0.6.0
-_src_path: https://github.com/tehdarthvid/suna-standards
+# One JSON value per key (valid YAML), so the file is Prettier-clean as written.
+_commit: "v0.7.0"
+_src_path: "https://github.com/tehdarthvid/suna-standards"
 ai_assisted: true
-confidentiality: personal
+confidentiality: "personal"
 github_ci: true
 optional_rules: []
-project_name: dna-svelte
-stacks:
-- web
-visibility: public
+project_name: "dna-svelte"
+skip_branches: ["master"]
+stacks: ["web"]
+visibility: "public"

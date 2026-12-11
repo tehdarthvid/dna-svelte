@@ -1,15 +1,17 @@
 # How this project describes itself to the shared standards.
 # Written by Copier from your answers; `copier update` keeps it in step (and merges your local edits).
 # /standards:align reads it; the bboard registry mirrors it. Registry entry format:
-# https://github.com/tehdarthvid/suna-standards/blob/v0.6.0/docs/registry.md
+# https://github.com/tehdarthvid/suna-standards/blob/v0.7.0/docs/registry.md
 schema_version: 1
 name: dna-svelte
-visibility: public          # public | private | local-only
-confidentiality: personal  # personal | client
-ai_assisted: true       # true: CLAUDE.md or AGENTS.md must import .standards/rules/README.md
+visibility: public # public | private | local-only
+confidentiality: personal # personal | client
+ai_assisted: true # true: CLAUDE.md or AGENTS.md must import .standards/rules/README.md
 tiers:
   core: true
   stacks: ["web"]
   optional: []
+# Branches whose pushes the CI check skips (ADR-0013). Nothing checks them on push; never the default branch.
+skip_branches: ["master"]
 # Where /standards:propose-standard sends drafts: "standards" (public PR) or "bboard" (scrub first).
 propose_via: standards
