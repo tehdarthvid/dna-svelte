@@ -17,4 +17,4 @@ jobs:
     timeout-minutes: 5
     steps:
       # Pinned to the template version by `copier update`, like standards.yml. Do not bump by hand.
-      - uses: tehdarthvid/suna-standards/.github/actions/no-session-links@v0.6.0
+      - uses: tehdarthvid/suna-standards/.github/actions/no-session-links@v0.7.0

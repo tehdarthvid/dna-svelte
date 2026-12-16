@@ -14,7 +14,9 @@ branch is scanned from where it left the pushed history.
 Skipped: generated rule files under `.standards/rules/`, which quote the rule they come with.
 
 It is soft: `git push --no-verify` skips it, and it runs only in clones where `core.hooksPath` points
-at `.githooks` (`pre_push.py --install` sets that). Matched text is never printed, as in the guard.
+at `.githooks` (`pre_push.py --install` sets that). Matched text is never printed, as in the guard: a hit
+is shown as the commit's short SHA and where it is, never the commit's subject, and a file whose own
+path matches is not named.
 
 Exit code: 1 if anything matches, else 0. Standard library only.
 """
@@ -78,9 +80,10 @@ def added_lines(sha: str) -> dict[str, str]:
 
 def scan(sha: str) -> list[tuple[str, str]]:
     """(where, kind) for each hit in one commit."""
-    hits = [("the commit message", kind) for kind in session_links.find(git("log", "-1", "--format=%B", sha))]
+    hits = [("commit message", kind) for kind in session_links.find(git("log", "-1", "--format=%B", sha))]
     for path, text in added_lines(sha).items():
-        hits += [(path, kind) for kind in session_links.find(text)]
+        where = "a file whose path holds a link or id" if session_links.find(path) else path
+        hits += [(where, kind) for kind in session_links.find(text)]
     return hits
 
 
@@ -88,9 +91,9 @@ def report(found: list[tuple[str, list[tuple[str, str]]]], first: str) -> None:
     err = sys.stderr
     print("pre-push: AI session links or ids in the commits being pushed (rule core.no-claude-links).", file=err)
     for sha, hits in found:
-        subject = git("log", "-1", "--format=%h %s", sha).strip()
+        short = git("rev-parse", "--short", sha).strip()  # never the subject: it may hold the match
         for where, kind in hits:
-            print(f"  {subject}\n    {kind} in {where}", file=err)
+            print(f"  {short}: {kind} in {where}", file=err)
     parents = git("log", "-1", "--format=%P", first).split()
     base = git("rev-parse", "--short", parents[0]).strip() if parents else None
     print("\nNothing was pushed. A push sends every commit above, so a new commit that removes the link\n"
@@ -133,7 +136,12 @@ def install() -> int:
 
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--install"]:
-        return install()
+        try:
+            return install()
+        except (OSError, subprocess.CalledProcessError) as e:  # never fail a copier copy or update
+            print(f"pre-push hook: could not turn it on ({type(e).__name__}); skipped. "
+                  f"Later run: git config core.hooksPath {HOOKS_PATH}")
+            return 0
     try:
         commits = commits_to_push(sys.stdin.read().splitlines())
         found = [(sha, hits) for sha in commits if (hits := scan(sha))]
