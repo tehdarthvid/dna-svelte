@@ -22,4 +22,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Pinned to the template version by `copier update`, so rules and checker match. Do not bump by hand.
       # A release tag (vX.Y.Z) pins to itself; anything else (untagged commit, vX.Y.Z-N-gSHA) uses main.
-      - uses: tehdarthvid/suna-standards/.github/actions/standards-check@v0.7.0
+      - uses: tehdarthvid/suna-standards/.github/actions/standards-check@v0.7.1
