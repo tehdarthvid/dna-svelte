@@ -23,7 +23,7 @@ import sys
 import urllib.request
 
 # Deliberately narrow, so prose that names a prefix (a backticked `chan_`, `session_id`) does not
-# match. Real ids are a prefix plus a long run of id characters. Extend here, and only here.
+# match. Real ids are a prefix plus a run of id characters. Extend here, and only here.
 
 # Any claude.ai URL with a scheme. Prose that names the host or a path in backticks does not match.
 PLATFORM_LINK = re.compile(r"https?://(?:www\.)?claude\.ai/[\w-]\S*", re.I)
@@ -40,10 +40,25 @@ def platform_link(text: str) -> bool:
     return any(not GENERIC_FOOTER.fullmatch(m.group().rstrip(URL_END)) for m in PLATFORM_LINK.finditer(text))
 
 
+# The platform's session, project and thread id prefixes and the run of id characters after them.
+ID_RUN = re.compile(r"\b(?:session|chan|cmsg)_([0-9A-Za-z]+)")
+
+
+def session_id(text: str) -> bool:
+    """True if a prefix is followed by an id: a run of 16 or more id characters, or a shorter one of 6
+    or more that mixes a digit and a capital letter, as a real id cut short does (real ids start `01`
+    and mix cases). Words that follow a prefix in prose and code (`session_id`, `session_token`,
+    `chan_name`) are lowercase, so they do not match; nor do all-lowercase test markers under 16."""
+    return any(
+        len(run) >= 16 or (len(run) >= 6 and re.search(r"[0-9]", run) and re.search(r"[A-Z]", run))
+        for run in ID_RUN.findall(text)
+    )
+
+
 PATTERNS = {
     "AI platform link": platform_link,
     "session trailer": re.compile(r"^[ \t]*claude-session[ \t]*:", re.I | re.M).search,
-    "session, project or thread id": re.compile(r"\b(?:session|chan|cmsg)_[0-9A-Za-z]{16,}").search,
+    "session, project or thread id": session_id,
 }
 
 

@@ -1,7 +1,7 @@
 # How this project describes itself to the shared standards.
 # Written by Copier from your answers; `copier update` keeps it in step (and merges your local edits).
 # /standards:align reads it; the bboard registry mirrors it. Registry entry format:
-# https://github.com/tehdarthvid/suna-standards/blob/v0.7.1/docs/registry.md
+# https://github.com/tehdarthvid/suna-standards/blob/v0.7.2/docs/registry.md
 schema_version: 1
 name: dna-svelte
 visibility: public # public | private | local-only
