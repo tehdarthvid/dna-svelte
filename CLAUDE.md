@@ -56,7 +56,7 @@ The package and Svelte versions shown on the page are `__PKG_VERSION__` / `__SVE
 
 ## How changes land here
 
-Onboarded to `suna-standards` v0.7.0 (see `.standards/manifest.yaml`; run `/standards:align` for drift). Shared rules load through the import line at the top. Rule `core.pr-only` allows direct commits where a project's own rules make them its normal flow, and this one does (no waiver recorded):
+Onboarded to `suna-standards` (pinned version: `_commit` in `.copier-answers.yml`; see `.standards/manifest.yaml`; run `/standards:align` for drift). Shared rules load through the import line at the top. Rule `core.pr-only` allows direct commits where a project's own rules make them its normal flow, and this one does (no waiver recorded):
 
 - Work is committed and pushed straight to `claude-experiments`, the default branch; CI builds, tests and deploys a Firebase preview. PRs are the exception (Dependabot, tooling and standards updates, or when Darth asks).
 - A deploy is a merge commit pushed to `master` after Darth's go-ahead for that deploy (the `deploy` skill). Never push `master` otherwise.
